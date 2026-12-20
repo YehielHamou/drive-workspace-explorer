@@ -2,24 +2,109 @@
 <html lang="en" dir="ltr" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <meta name="google-site-verification" content="s21hmvfjVLovzTx5qyx1NqiyI9qSPhha9zhET9QXvDc" />
+  <meta name="google-site-verification" content="s21hmvfjVLovzTx5qyx1NqiyI9qSPhha9zhET9QXvDc">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Drive Workspace Explorer — The 2027 Hierarchical Engine for Google Drive™</title>
-  <meta name="description" content="Experience Google Drive at 0ms. A precision-engineered Material 3 folder tree inside Chrome's native Side Panel. Direct OAuth 2.0, zero external servers.">
+
+  <title>Drive Workspace Explorer — Fast Chrome Side Panel Folder Tree for Google Drive™</title>
+  <meta name="description" content="Experience Google Drive at 0ms. A precision-engineered Material 3 folder tree inside Chrome's native Side Panel. Direct OAuth 2.0, zero external servers. Part of Fioiti Studio.">
+  <link rel="canonical" href="https://yehielhamou.github.io/drive-workspace-explorer/">
 
   <!-- Open Graph / Social Preview -->
-  <meta property="og:title" content="Drive Workspace Explorer — Hierarchical File Tree">
-  <meta property="og:description" content="Navigate folders in 0ms, deep-search your workspace, and drag-and-drop desktop files directly into any Google Drive folder.">
+  <meta property="og:title" content="Drive Workspace Explorer — Hierarchical File Tree for Google Drive">
+  <meta property="og:description" content="Navigate folders in 0ms, deep-search your workspace, and drag-and-drop desktop files directly into any Google Drive folder. 100% client-side.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://yehielhamou.github.io/drive-workspace-explorer/">
+  <meta property="og:site_name" content="Fioiti Studio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Drive Workspace Explorer — Native Chrome Side Panel Tree">
+  <meta name="twitter:description" content="100% client-side Material 3 folder tree for Google Drive. Zero DOM injection, zero external servers.">
+
+  <!-- Structured Ecosystem Graph for Search Engines & AI Assistants (GEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://fioiti.com/#organization",
+        "name": "Fioiti",
+        "url": "https://fioiti.com",
+        "email": "support@fioiti.com"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://yehielhamou.github.io/drive-workspace-explorer/#app",
+        "name": "Drive Workspace Explorer",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "Chrome",
+        "url": "https://yehielhamou.github.io/drive-workspace-explorer/",
+        "installUrl": "https://chromewebstore.google.com/detail/feeokcpkflgihfklgcnmpobjkjgmaiog",
+        "description": "Free 100% client-side Chrome Side Panel folder tree and file manager for Google Drive with zero DOM injection and zero external servers.",
+        "author": { "@id": "https://fioiti.com/#organization" },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://folio.fioiti.com/#app",
+        "name": "Folio",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "url": "https://folio.fioiti.com",
+        "description": "Privacy-first AI invoice and receipt parser with historical FX conversion, 1-Click CPA Export Pack, and optional narrow drive.file 6-tab Google Sheets P&L sync.",
+        "author": { "@id": "https://fioiti.com/#organization" }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Centralized Analytics Configuration & Resilient GA4 Bootstrap -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-M4P54MKWWT"></script>
+  <script>
+    (function initLandingAnalytics() {
+      'use strict';
+      var CONFIG = Object.freeze({
+        GA_MEASUREMENT_ID: 'G-M4P54MKWWT',
+        OUTBOUND_SELECTOR: '[data-track-outbound]'
+      });
+
+      if (window.__DWE_GA_INITIALIZED__) return;
+      window.__DWE_GA_INITIALIZED__ = true;
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      window.gtag = window.gtag || gtag;
+
+      window.gtag('js', new Date());
+      window.gtag('config', CONFIG.GA_MEASUREMENT_ID, { anonymize_ip: true });
+
+      document.addEventListener('click', function onTrackedClick(event) {
+        var link = event.target && event.target.closest
+          ? event.target.closest(CONFIG.OUTBOUND_SELECTOR)
+          : null;
+        if (!link) return;
+        try {
+          window.gtag('event', 'ecosystem_click', {
+            destination_id: link.getAttribute('data-track-outbound') || 'unknown',
+            link_url: link.href || ''
+          });
+        } catch (_) {
+          /* Fail silently if analytics is blocked by client extensions */
+        }
+      }, { passive: true });
+    })();
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./landing.css">
 </head>
-<body>
 
+<body>
   <!-- Floating Glass Navigation -->
   <div class="nav-wrapper">
     <nav class="glass-nav" aria-label="Primary Navigation">
@@ -40,6 +125,7 @@
       <div class="nav-links">
         <a href="#simulator">Live Demo</a>
         <a href="#features">Architecture</a>
+        <a href="#ecosystem">Ecosystem</a>
         <a href="./privacy-policy.html">Privacy Policy</a>
         <a href="./terms.html">Terms</a>
       </div>
@@ -48,163 +134,191 @@
         <button id="theme-toggle" class="theme-toggle-btn" type="button" title="Toggle Light/Dark Mode" aria-label="Toggle theme">
           ◐
         </button>
-        <a href="https://chrome.google.com/webstore" class="btn-pill-primary js-store-link">
+        <a href="https://chromewebstore.google.com/detail/feeokcpkflgihfklgcnmpobjkjgmaiog" class="btn-pill-primary js-store-link" data-track-outbound="cws_nav">
           Add to Chrome
         </a>
       </div>
     </nav>
   </div>
 
-  <!-- Hero Section -->
-  <header class="hero-section">
-    <div class="release-pill">
-      <span class="pulse-dot"></span>
-      <span>MANIFEST V3 · DIRECT OAUTH 2.0 · ZERO EXTERNAL SERVERS</span>
-    </div>
-
-    <h1 class="hero-title">
-      Google Drive.<br>
-      <span class="hero-gradient-text">At the speed of thought.</span>
-    </h1>
-
-    <p class="hero-subtitle">
-      The precision-crafted Material 3 hierarchical file tree for Google Drive™. Navigate nested folders in 0ms, switch accounts seamlessly, and drop desktop files straight into any branch.
-    </p>
-
-    <div class="hero-cta-row">
-      <a href="https://chrome.google.com/webstore" class="btn-pill-primary btn-hero-lg js-store-link">
-        Add to Chrome — It's Free
-      </a>
-      <a href="./privacy-policy.html" class="btn-hero-secondary">
-        Read Zero-Server Security Spec
-      </a>
-    </div>
-
-    <!-- Live Interactive Side-Panel Simulator -->
-    <div id="simulator" class="simulator-frame" aria-label="Interactive Extension Simulator">
-      <div class="browser-chrome-bar">
-        <div class="window-dots">
-          <span class="window-dot dot-red"></span>
-          <span class="window-dot dot-yellow"></span>
-          <span class="window-dot dot-green"></span>
-        </div>
-        <span class="browser-url-pill">https://drive.google.com/drive/my-drive</span>
-        <span class="sim-hint-text">Interactive Preview — Click folders &amp; search ↓</span>
+  <main>
+    <!-- Hero Section -->
+    <header class="hero-section">
+      <div class="release-pill">
+        <span class="pulse-dot"></span>
+        <span>MANIFEST V3 · DIRECT OAUTH 2.0 · ZERO EXTERNAL SERVERS</span>
       </div>
 
-      <div class="simulator-split">
-        <div class="sim-main-workspace">
+      <h1 class="hero-title">
+        Google Drive.<br>
+        <span class="hero-gradient-text">At the speed of thought.</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        The precision-crafted Material 3 hierarchical file tree for Google Drive™. Navigate nested folders in 0ms, switch accounts seamlessly, and drop desktop files straight into any branch.
+      </p>
+
+      <div class="hero-cta-row">
+        <a href="https://chromewebstore.google.com/detail/feeokcpkflgihfklgcnmpobjkjgmaiog" class="btn-pill-primary btn-hero-lg js-store-link" data-track-outbound="cws_hero">
+          Add to Chrome — It's Free
+        </a>
+        <a href="./privacy-policy.html" class="btn-hero-secondary">
+          Read Zero-Server Security Spec
+        </a>
+      </div>
+
+      <!-- Live Interactive Side-Panel Simulator -->
+      <div id="simulator" class="simulator-frame" aria-label="Interactive Extension Simulator">
+        <div class="browser-chrome-bar">
+          <div class="window-dots">
+            <span class="window-dot dot-red"></span>
+            <span class="window-dot dot-yellow"></span>
+            <span class="window-dot dot-green"></span>
+          </div>
+          <span class="browser-url-pill">https://drive.google.com/drive/my-drive</span>
+          <span class="sim-hint-text">Interactive Preview — Click folders &amp; search ↓</span>
+        </div>
+
+        <div class="simulator-split">
+          <div class="sim-main-workspace">
+            <div>
+              <div class="sim-preview-label">Active Workspace Telemetry</div>
+              <h2 class="sim-workspace-heading">Instant Hierarchy Inspection</h2>
+              <p class="sim-workspace-desc">
+                Click any folder or file inside the Side Panel on the right to test 0ms memory-cached tree expansion and live filtering.
+              </p>
+
+              <div class="sim-active-file-card">
+                <div class="sim-preview-label">Selected Node</div>
+                <h3 id="sim-selected-title" class="sim-active-file-title">📁 Product Launch 2027</h3>
+                <div id="sim-selected-meta" class="sim-active-file-meta">ID: 1x0h_xHWYZJpU9OR · Engine: Chrome_OAuth2_v3 · Latency: 0.2ms</div>
+              </div>
+            </div>
+
+            <div class="sim-telemetry-grid">
+              <div class="sim-stat-box">
+                <div class="sim-stat-val">0 ms</div>
+                <div class="sim-stat-lbl">Cached Tree Toggle</div>
+              </div>
+              <div class="sim-stat-box">
+                <div class="sim-stat-val">100%</div>
+                <div class="sim-stat-lbl">Client-Side Direct</div>
+              </div>
+              <div class="sim-stat-box">
+                <div class="sim-stat-val">250 MB</div>
+                <div class="sim-stat-lbl">Drag &amp; Drop Upload</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Simulated Extension Side Panel -->
+          <aside class="sim-sidepanel">
+            <div class="sim-sp-header">
+              <div class="sim-view-tabs">
+                <button type="button" class="sim-view-btn active" data-view="my-drive">My Drive</button>
+                <button type="button" class="sim-view-btn" data-view="starred">Starred ★</button>
+              </div>
+              <span class="sim-engine-tag">Chrome_OAuth2_v3</span>
+            </div>
+
+            <input id="sim-search-input" type="search" class="sim-search" placeholder="Filter folders &amp; files in real time..." autocomplete="off">
+            <ul id="sim-tree-root" class="sim-tree-list" role="tree"></ul>
+          </aside>
+        </div>
+      </div>
+    </header>
+
+    <!-- Apple-Style Bento Grid Section -->
+    <section id="features" class="section-container">
+      <div class="section-eyebrow">Engineered for Speed &amp; Privacy</div>
+      <h2 class="section-heading">Built like a native Google Workspace system tool.</h2>
+
+      <div class="bento-grid">
+        <div class="bento-card span-7">
           <div>
-            <div class="sim-preview-label">Active Workspace Telemetry</div>
-            <h2 class="sim-workspace-heading">Instant Hierarchy Inspection</h2>
-            <p class="sim-workspace-desc">
-              Click any folder or file inside the Side Panel on the right to test 0ms memory-cached tree expansion and live filtering.
+            <span class="bento-badge">01 · MEMORY-CACHED HIERARCHY</span>
+            <h3>Zero-Latency Folder Expansion</h3>
+            <p>
+              Traditional Google Drive navigation forces a full page reload for every subfolder. Drive Workspace Explorer caches expanded branches in local memory so revisiting any folder takes 0ms.
             </p>
-            <div class="sim-active-file-card">
-              <div class="sim-preview-label">Selected Node</div>
-              <h3 id="sim-selected-title" class="sim-active-file-title">📁 Product Launch 2027</h3>
-              <div id="sim-selected-meta" class="sim-active-file-meta">ID: 1x0h_xHWYZJpU9OR · Engine: Chrome_OAuth2_v3 · Latency: 0.2ms</div>
-            </div>
           </div>
 
-          <div class="sim-telemetry-grid">
-            <div class="sim-stat-box">
-              <div class="sim-stat-val">0 ms</div>
-              <div class="sim-stat-lbl">Cached Tree Toggle</div>
+          <div class="speed-bars">
+            <div class="speed-bar-row">
+              <span class="speed-label-fast">Drive Workspace Explorer (0.4ms Warm Cache)</span>
+              <div class="bar-fill-fast"></div>
             </div>
-            <div class="sim-stat-box">
-              <div class="sim-stat-val">100%</div>
-              <div class="sim-stat-lbl">Client-Side Direct</div>
-            </div>
-            <div class="sim-stat-box">
-              <div class="sim-stat-val">250 MB</div>
-              <div class="sim-stat-lbl">Drag &amp; Drop Upload</div>
+            <div class="speed-bar-row">
+              <span class="speed-label-slow">Standard Browser Tab Navigation (~2,200ms)</span>
+              <div class="bar-fill-slow"></div>
             </div>
           </div>
         </div>
 
-        <!-- Simulated Extension Side Panel -->
-        <aside class="sim-sidepanel">
-          <div class="sim-sp-header">
-            <div class="sim-view-tabs">
-              <button type="button" class="sim-view-btn active" data-view="my-drive">My Drive</button>
-              <button type="button" class="sim-view-btn" data-view="starred">Starred ★</button>
-            </div>
-            <span class="sim-engine-tag">Chrome_OAuth2_v3</span>
+        <div class="bento-card span-5">
+          <div>
+            <span class="bento-badge">02 · DESKTOP DRAG &amp; DROP</span>
+            <h3>Drop Files Straight Into Any Branch</h3>
+            <p>
+              Drag files from macOS Finder or Windows Explorer directly onto any folder in the tree. Includes a Material 3 pre-upload confirmation dialog and live byte-stream progress bar.
+            </p>
           </div>
-
-          <input id="sim-search-input" type="search" class="sim-search" placeholder="Filter folders &amp; files in real time..." autocomplete="off">
-          <ul id="sim-tree-root" class="sim-tree-list" role="tree"></ul>
-        </aside>
-      </div>
-    </div>
-  </header>
-
-  <!-- Apple-Style Bento Grid Section -->
-  <section id="features" class="section-container">
-    <div class="section-eyebrow">Engineered for Speed &amp; Privacy</div>
-    <h2 class="section-heading">Built like a native Google Workspace system tool.</h2>
-
-    <div class="bento-grid">
-      <div class="bento-card span-7">
-        <div>
-          <span class="bento-badge">01 · MEMORY-CACHED HIERARCHY</span>
-          <h3>Zero-Latency Folder Expansion</h3>
-          <p>
-            Traditional Google Drive navigation forces a full page reload for every subfolder. Drive Workspace Explorer caches expanded branches in local memory so revisiting any folder takes 0ms.
-          </p>
+          <div class="drop-demo-pill">
+            📄 Keynote_2027.pdf (42.8 MB) ➔ 100% ✓
+          </div>
         </div>
-        <div class="speed-bars">
-          <div class="speed-bar-row">
-            <span class="speed-label-fast">Drive Workspace Explorer (0.4ms Warm Cache)</span>
-            <div class="bar-fill-fast"></div>
+
+        <div class="bento-card span-6">
+          <div>
+            <span class="bento-badge">03 · MULTI-ACCOUNT + TAB SYNC</span>
+            <h3>Instant Account Switcher &amp; Tab Sync</h3>
+            <p>
+              Switch between personal and Workspace Google accounts with one click, or press the Target Sync button (🎯) to automatically locate your open Drive tab inside the tree.
+            </p>
           </div>
-          <div class="speed-bar-row">
-            <span class="speed-label-slow">Standard Browser Tab Navigation (~2,200ms)</span>
-            <div class="bar-fill-slow"></div>
+        </div>
+
+        <div class="bento-card span-6">
+          <div>
+            <span class="bento-badge">04 · ZERO-SERVER SECURITY &amp; BYOK</span>
+            <h3>100% Direct Browser-to-Google OAuth 2.0</h3>
+            <p>
+              Your files, tokens, and metadata never touch an external server. Communicates exclusively with <code>googleapis.com</code> over HTTPS using 3 minimal Chrome permissions (<code>sidePanel</code>, <code>identity</code>, <code>tabs</code>), with optional custom OAuth Client ID (BYOK) support.
+            </p>
+          </div>
+          <div>
+            <a href="./privacy-policy.html" class="bento-link">
+              Verify Limited-Use Compliance Policy ↗
+            </a>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="bento-card span-5">
-        <div>
-          <span class="bento-badge">02 · DESKTOP DRAG &amp; DROP</span>
-          <h3>Drop Files Straight Into Any Branch</h3>
-          <p>
-            Drag files from macOS Finder or Windows Explorer directly onto any folder in the tree. Includes a Material 3 pre-upload confirmation dialog and live byte-stream progress bar.
-          </p>
-        </div>
-        <div class="drop-demo-pill">
-          📄 Keynote_2027.pdf (42.8 MB) ➔ 100% ✓
+    <!-- Fioiti Ecosystem Cross-Sell Section -->
+    <section id="ecosystem" class="section-container" aria-labelledby="ecosystem-heading">
+      <div class="section-eyebrow">Fioiti Google Workspace Ecosystem</div>
+      <div class="bento-grid">
+        <div class="bento-card" style="grid-column: 1 / -1;">
+          <div>
+            <span class="bento-badge">SISTER TOOL · FOLIO · ZERO DRIVE SCOPES TO START</span>
+            <h3 id="ecosystem-heading">Managing business receipts &amp; invoices inside Google Drive?</h3>
+            <p>
+              Check out our sister tool, <strong>Folio</strong> (<a href="https://folio.fioiti.com" class="bento-link" target="_blank" rel="noopener noreferrer" data-track-outbound="folio_inline">folio.fioiti.com</a>) — auto-extracts PDF, thermal photo &amp; forwarded email invoices in 100+ currencies, applies historical exchange rates, generates a 1-Click CPA Export Pack, and syncs to a live 6-tab Google Sheets P&amp;L. Zero Google Drive permissions required to sign in and try the interactive sample flow.
+            </p>
+          </div>
+          <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center;">
+            <a href="https://folio.fioiti.com" class="btn-pill-primary" target="_blank" rel="noopener noreferrer" data-track-outbound="folio_cta">
+              Try Sample in 1-Click ↗
+            </a>
+            <a href="https://fioiti.com" class="bento-link" target="_blank" rel="noopener noreferrer" data-track-outbound="fioiti_studio">
+              Explore Fioiti Studio ↗
+            </a>
+          </div>
         </div>
       </div>
-
-      <div class="bento-card span-6">
-        <div>
-          <span class="bento-badge">03 · MULTI-ACCOUNT + TAB SYNC</span>
-          <h3>Instant Account Switcher &amp; Tab Sync</h3>
-          <p>
-            Switch between personal and Workspace Google accounts with one click, or press the Target Sync button (🎯) to automatically locate your open Drive tab inside the tree.
-          </p>
-        </div>
-      </div>
-
-      <div class="bento-card span-6">
-        <div>
-          <span class="bento-badge">04 · ZERO-SERVER SECURITY</span>
-          <h3>100% Direct Browser-to-Google OAuth 2.0</h3>
-          <p>
-            Your files, tokens, and metadata never touch an external server. The extension communicates exclusively with <code>googleapis.com</code> over HTTPS.
-          </p>
-        </div>
-        <div>
-          <a href="./privacy-policy.html" class="bento-link">
-            Verify Limited-Use Compliance Policy ↗
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <!-- Official Footer -->
   <footer class="site-footer">
@@ -212,9 +326,11 @@
       <a href="./">Home</a>
       <a href="./privacy-policy.html">Privacy Policy</a>
       <a href="./terms.html">Terms of Service</a>
-      <a href="https://github.com/YehielHamou/drive-workspace-explorer" target="_blank" rel="noopener">GitHub Repository</a>
+      <a href="https://folio.fioiti.com" target="_blank" rel="noopener noreferrer" data-track-outbound="folio_footer">Folio (AI Invoices &amp; P&amp;L)</a>
+      <a href="https://fioiti.com" target="_blank" rel="noopener noreferrer" data-track-outbound="fioiti_footer">Fioiti Studio</a>
+      <a href="https://github.com/YehielHamou/drive-workspace-explorer" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
     </div>
-    <p>© 2026–2027 Drive Workspace Explorer. Built for Google Chrome™. Google Drive is a trademark of Google LLC.</p>
+    <p>© 2026–2027 Fioiti · Drive Workspace Explorer. Built for Google Chrome™. Google Drive is a trademark of Google LLC.</p>
   </footer>
 
   <script src="./landing.js"></script>
